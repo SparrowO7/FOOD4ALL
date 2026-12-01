@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { recordDelivery } from '@/lib/actions';
 import PhotoField from '@/components/PhotoField';
@@ -7,8 +7,12 @@ import PhotoField from '@/components/PhotoField';
 export default function DeliveryForm({ donationId }: { donationId: string }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const photoProcessing = useRef(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const onPhotoProcessing = useCallback((value: boolean) => { photoProcessing.current = value; setPhotoBusy(value); }, []);
   const router = useRouter();
   async function submit(form: FormData) {
+    if (photoProcessing.current) { setError("Wait for the photo to finish preparing before saving."); return; }
     setBusy(true); setError(null);
     try {
       const result = await recordDelivery(donationId, form);
@@ -36,11 +40,13 @@ export default function DeliveryForm({ donationId }: { donationId: string }) {
         confirmation meaningless. */}
     <PhotoField
       name="proof"
+      disabled={busy}
+      onProcessingChange={onPhotoProcessing}
       label="Handover photo (optional)"
       hint="Photo of the food with the receiving organisation. Stored privately and cannot be replaced after saving."
     />
     {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-    <button disabled={busy} className="rounded-xl bg-brand-600 px-4 py-2 font-bold text-white disabled:opacity-50">
+    <button disabled={busy || photoBusy} className="rounded-xl bg-brand-600 px-4 py-2 font-bold text-white disabled:opacity-50">
       {busy ? 'Saving…' : 'Save delivery record'}
     </button>
   </form>;

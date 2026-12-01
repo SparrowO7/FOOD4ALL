@@ -38,3 +38,23 @@ mobile/.tools/
 
 # Downloadable Android packages are published as GitHub release assets.
 artifacts/*.apk
+
+# Vendored npm tarballs: 73 MB that npm can fetch again on demand.
+artifacts/*.tgz
+
+# Everything else under artifacts/ is generated output, not source: release
+# copies of the site, webpack caches, an npm cache, an ffmpeg binary, rendered
+# video and frames. Only the write-ups and the release checksums are kept.
+artifacts/**
+!artifacts/**/
+!artifacts/**/*.md
+!artifacts/**/*.txt
+artifacts/**/node_modules/**
+artifacts/**/.next*/**
+
+# Rendered site videos (~350 MB). Too big for git; they belong in blob
+# storage or a release asset, not in every clone.
+public/videos/
+
+.vercel
+.env*

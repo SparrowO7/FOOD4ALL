@@ -16,6 +16,7 @@ $env:JAVA_TOOL_OPTIONS = '-Djdk.net.unixdomain.tmpdir="' + $buildTemp + '" -Djav
 Set-Content "$mobileRoot\android\local.properties" ('sdk.dir=' + $AndroidSdk.Replace('\','/'))
 Push-Location $mobileRoot
 try {
+    & "$PSScriptRoot/build-rust-journey.ps1"
     & npm.cmd run build
     if ($LASTEXITCODE -ne 0) { throw 'Mobile web build failed.' }
     & npx.cmd --no-install cap sync android
@@ -27,7 +28,7 @@ try {
     } finally { Pop-Location }
     $artifactDir = Join-Path $repoRoot 'artifacts'
     New-Item -ItemType Directory -Force $artifactDir | Out-Null
-    $apk = Join-Path $artifactDir 'Food4All-India-Pilot-0.2.0.apk'
+    $apk = Join-Path $artifactDir 'Food4All-India-Rust-0.3.8.apk'
     Copy-Item 'android/app/build/outputs/apk/debug/app-debug.apk' $apk -Force
     Get-FileHash $apk -Algorithm SHA256 | Format-List
     Write-Host "APK: $apk"

@@ -1,4 +1,4 @@
-param([string]$Apk = (Join-Path $PSScriptRoot '../../artifacts/Food4All-India-Pilot-0.2.0.apk'),
+param([string]$Apk = (Join-Path $PSScriptRoot '../../artifacts/Food4All-India-Rust-0.3.8.apk'),
       [string]$AndroidSdk = "$env:LOCALAPPDATA\Android\Sdk",
       [string]$JavaHome = 'C:\Program Files\Android\Android Studio\jbr')
 $ErrorActionPreference='Stop'
@@ -21,6 +21,12 @@ try {
     try{$config=$reader.ReadToEnd() | ConvertFrom-Json}finally{$reader.Dispose()}
     if($config.server.url){throw 'APK is loading a remote development server.'}
     if(!$zip.GetEntry('assets/public/index.html')){throw 'Missing local application screens.'}
+    foreach($abi in @('arm64-v8a','armeabi-v7a','x86','x86_64')){
+        if(!$zip.GetEntry("lib/$abi/libfood_journey.so")){throw "Missing Rust library for $abi."}
+    }
+    if(!($zip.Entries.FullName -match '^assets/public/assets/food-journey-60fps-mobile-.*\.mp4$')){
+        throw 'Missing 60fps scroll hero film in Android assets.'
+    }
     Write-Output 'Bundled screens verified; no remote server.url.'
 }finally{$zip.Dispose()}
 Get-FileHash -LiteralPath $Apk -Algorithm SHA256 | Format-List

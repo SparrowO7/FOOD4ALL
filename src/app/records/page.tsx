@@ -1,11 +1,14 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import RegisterTable, { type RegisterRow } from '@/components/RegisterTable';
 
-export const metadata = {
-  title: 'Surplus food register · Food4All India',
+// Bare title: the root layout's template appends "· Food4All India".
+export const metadata: Metadata = {
+  title: 'Surplus food register',
   description: 'The Schedule-II record of surplus food required by reg 7 of the FSSAI surplus food regulations.',
+  robots: { index: false, follow: false },
 };
 
 export default async function RecordsPage() {

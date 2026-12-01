@@ -1,0 +1,10 @@
+{
+  "deterministic_seed_csv_sha256": "d73278a9e05472fa2a5345d1697077b8114f138136b252046cdf04a2be1e7f53",
+  "status": "passed",
+  "seed_rows": 2520,
+  "configurations": 126,
+  "abstract_words": 226,
+  "manuscript_words": 4776,
+  "source_sha256": "7f57511cee9792276c612dd82fc3113459776564a6ac7faad69e179203448efb",
+  "note": "Content checks do not replace visual or independent scientific review."
+}

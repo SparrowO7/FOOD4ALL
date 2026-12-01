@@ -1,0 +1,19 @@
+{
+  "supabase/migrations/0001_schema.sql": "b049cee062607fe201bf354e366e1cf0b56d626a425cd9273c0e63e4207bbf06",
+  "supabase/migrations/0002_rls.sql": "f9c5af98a769e3ca3dd9272f25b26a82aca2eff1a76fab5852f18c214b3c46a1",
+  "supabase/migrations/0003_state_machine.sql": "12e559b1256070d2872aa62e2d8aa0f4cc6b7348256f7c10d0230a2017594ca1",
+  "supabase/migrations/0004_fixes.sql": "65055130e43658f76c4a3f3d94154cfc3e62ccd197902717885e63dfc8eec564",
+  "supabase/migrations/0005_expiry.sql": "4425657551001cbaf637bc39cdf64ea7104092326499d182d22c283b2925617d",
+  "supabase/migrations/0006_insert_guard.sql": "0b4941aa5fd8bc7630b532d8828de0dbfc0be67a86884801542421e9dfd772cc",
+  "supabase/migrations/0007_privilege_guards.sql": "7aeb4d55a13c76c4c426993a3806dd58c0ede9ca465bd8011c0e3d8a9b8ca6b6",
+  "supabase/migrations/0009_compliance.sql": "6550b751312e0049ac95a8c3cef277d513853e09246843a09d6805e72356b978",
+  "supabase/migrations/0010a_rejected_enum.sql": "7f3c057f843e682eb64b74e6b6a0309ce95432709fdfbf187aa8cbbcf8283f24",
+  "supabase/migrations/0010b_rejected_transitions.sql": "ba0eddf713bddabf0a810a02406ae1431cd948ff28c20a8341a772fe86e1215f",
+  "supabase/migrations/0011_outcomes.sql": "45b5c0ce04ac6fdafb313846358ba9e7fc1060583a6e02514490eec31feaccd8",
+  "supabase/migrations/0012_pilot_surface.sql": "a73fbf03713e897e59fadb3e339e9350d3fcba2e64ddee9c8705c91aca23188d",
+  "supabase/migrations/0013_public_trace.sql": "2ac2398bec33c900880444e918698aafe2868222851bdc34745115326e28184b",
+  "supabase/migrations/0014_surplus_register.sql": "7dd912113f31efb622f501433ede78d058f9175101eb5530794abe5710d259a2",
+  "src/lib/actions.ts": "7aa48942b13353e5ebe90770eedb8927740ef7f0c348ec2b4d8c11771f7b6403",
+  "src/app/donations/page.tsx": "3ed83508bbaf196f8a4024f8876fa5e959c9421b5b589a9edd2d212770d48ba2",
+  "package.json": "8ef84dc2eced2ef26dc603a214d65490220e004d4dc6e4dfd058c8a3fe20bf38"
+}

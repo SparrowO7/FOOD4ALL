@@ -1,0 +1,26 @@
+FOOD4ALL INDIA — FOUR SECONDS OF CARE
+
+Use the four images as visual references in sequence, not a slideshow. They are AI-generated campaign references, not photographs of actual Food4All beneficiaries. Keep the same volunteer, recipient, tray, food and clothing across all shots. If independent image references vary slightly, use the handover image as the character identity reference.
+
+MASTER VIDEO PROMPT — COPY THIS INTO FLOW
+Create a four-second, photoreal cinematic micro-story about rescuing vegetarian food and sharing it with care in India. This must be live-action-style moving footage, not a slideshow, animated photograph, superhero scene or visual-effects montage. The emotional arc is rescue, care, connection, relief. Use the four supplied keyframes as sequential visual references. Maintain exactly the same young adult Indian woman volunteer in a plain forest-green kurta, the same adult Indian man in a clean pale-blue cotton shirt, and the same tan three-compartment compostable meal tray throughout. The tray contains steamed white rice, golden dal, green vegetable curry and two folded rotis.
+
+0.00–0.90 seconds — RESCUE: Extreme close-up. A green-sleeved hand finishes transferring one spoonful of fresh rice from a clean wedding catering tray into the meal container. Delicate steam catches amber backlight. A short, smooth 10-centimetre camera push follows the spoon. Show the completion of one small action, not a long preparation sequence.
+
+0.90–1.70 seconds — CARE: Match cut on the downward hand movement. Close-up of the same volunteer gently setting a folded roti onto the prepared meal. A tiny lateral camera slide and focus shift from fingertips to food make the gesture feel considered. The filled tray is lifted toward the next shot.
+
+1.70–2.80 seconds — CONNECTION: Match cut on the lifted tray. Two people share its weight for a moment as the volunteer hands it to the recipient at a community dining table. Brief eye contact. A restrained camera arc of approximately five degrees adds depth. Frame the tray and natural hands clearly. The receiver's hands close securely around the tray before the donor releases it.
+
+2.80–4.00 seconds — RELIEF: Cut to the recipient just after his first bite; do not try to fit a full eating action into this shot. His shoulders soften and a small, natural smile appears. The meal remains visible at the bottom of frame, with the volunteer softly out of focus at his level. Gentle focus settles on his eyes. Hold the final expression long enough to feel the relief.
+
+VISUAL TREATMENT: premium big-budget cinema, grounded human emotion, realistic skin and food textures, restrained anamorphic lens character, 24fps film cadence, warm amber highlights, deep forest-green shadows, subtle fine film grain, very light atmospheric depth and natural steam only. Smooth controlled camera, stable horizon, coherent screen direction. Every camera move must direct attention to an act of care. Subjects remain near centre-right with clear margins for responsive cropping. Keep fingers and food readable.
+
+AVOID: text, captions, logos, watermark, black letterbox bars, superhero characters or costumes, weapons, explosions, magical glowing food, exaggerated flares, flashy whip pans, dizzying camera orbits, morphing faces, extra fingers, duplicated hands, changing meal containers, mixed food, meat, fish, eggs, dirty or spoiled food, exaggerated crying, humiliation or poverty spectacle. No fade-to-black between shots. No mandatory voiceover or music; the meaning must be understandable on mute.
+
+OUTPUT: one landscape 16:9 MP4, ideally 1920x1080 or higher, consistent frame rate. Target final edited duration 4 seconds. If the available generation mode only supports a longer duration, generate the sequence longer and trim each action to these timings in editing; do not speed up the whole clip unnaturally.
+
+PRACTICAL NOTE
+One second is enough for a readable completed gesture, not an entire new event. Four-second editing cannot guarantee that a model obeys each timestamp. Inspect hands, tray continuity and the final expression before accepting a generation. For stronger control, generate the four shots separately and cut the best short moment from each. Send the original exports; the final website edit can be assembled from them.
+
+WEBSITE INTENT
+The hero remains pinned. Scroll seeks through this four-second film. After the final relief frame the website continues scrolling. Website typography stays HTML, not generated into the footage. The video is illustrative; it must not be presented as evidence of actual donations.

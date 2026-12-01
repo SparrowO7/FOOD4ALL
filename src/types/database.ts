@@ -159,6 +159,15 @@ export interface DonationEvent {
   created_at: string;
 }
 
+/** Deliberate public projection returned by migration 0021; no private proof/notes. */
+export interface PublicDistribution {
+  servings_delivered: number | null;
+  people_reached: number | null;
+  distribution_area: string | null;
+  delivered_at: string;
+  ngo_name: string;
+}
+
 export interface ImpactSummary {
   donations_completed: number;
   meals_served: number;

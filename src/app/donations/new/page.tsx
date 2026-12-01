@@ -1,6 +1,13 @@
+﻿import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import DonationForm from '@/components/DonationForm';
+
+export const metadata: Metadata = {
+  title: 'Create a donation',
+  description: 'List surplus food for collection by a verified NGO: quantity, freshness window and pickup details.',
+  robots: { index: false, follow: false },
+};
 
 export default async function NewDonationPage() {
   const supabase = await createClient();

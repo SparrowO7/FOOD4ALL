@@ -1,0 +1,22 @@
+# Only the web application belongs in the deployment upload.
+.env*
+.git/
+.vercel/
+.claude/
+.codex/
+.research/
+.next/
+node_modules/
+mobile/
+paper/
+artifacts/
+/supabase/
+tools/
+scripts/
+_verify/
+_verify_surplus*
+*.md
+*.pdf
+*.docx
+*.log
+*.tsbuildinfo

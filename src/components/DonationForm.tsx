@@ -1,6 +1,7 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import { useFormStatus } from 'react-dom';
 import { createDonation, updateDonation } from '@/lib/actions';
 import PhotoField from '@/components/PhotoField';
 import type { Donation } from '@/types/database';
@@ -27,6 +28,9 @@ function Field({ label, required, children }: { label: string; required?: boolea
 export default function DonationForm({ initial, donationId }: { initial?: Partial<Donation>; donationId?: string }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
+  const photoProcessing = useRef(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const onPhotoProcessing = useCallback((value: boolean) => { photoProcessing.current = value; setPhotoBusy(value); }, []);
 
   // Cooked food must carry a preparation time: Schedule-II(6) of the Surplus
   // Food Regulations 2019 requires it on the record, and reg 6(3) requires it
@@ -62,6 +66,7 @@ export default function DonationForm({ initial, donationId }: { initial?: Partia
 
   async function onSubmit(formData: FormData) {
     setMsg(null); setOk(false);
+    if (photoProcessing.current) { setMsg("Wait for the photo to finish preparing before saving."); return; }
     // The coordinate inputs are hidden, so the browser's own `required`
     // validation cannot speak up for them. Say it plainly here instead of
     // letting the donor fill eighteen fields and get a server error.
@@ -273,6 +278,7 @@ export default function DonationForm({ initial, donationId }: { initial?: Partia
           it answers "is this the quantity and condition I was told?" without a
           phone call. Stored privately — see 0017_storage.sql. */}
       <PhotoField
+        onProcessingChange={onPhotoProcessing}
         name="photo"
         label={initial?.photo_url ? 'Replace the food photo' : 'Food photo (optional)'}
         hint={
@@ -282,9 +288,7 @@ export default function DonationForm({ initial, donationId }: { initial?: Partia
         }
       />
       {msg && <p className={`rounded-2xl p-3 text-sm font-semibold ${ok ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-200' : 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-200'}`}>{msg}</p>}
-      <button type="submit" className="w-full rounded-full bg-brand-600 px-6 py-3 font-extrabold text-white shadow-soft hover:bg-brand-700 sm:w-auto">
-        {donationId ? 'Save changes' : 'Create draft'}
-      </button>
+      <SaveDonationButton photoBusy={photoBusy} editing={Boolean(donationId)} />
     </form>
   );
 }
@@ -298,4 +302,9 @@ function LocalDateInput({ initialValue, ...props }: React.InputHTMLAttributes<HT
   const [value, setValue] = useState('');
   useEffect(() => { setValue(initialValue ? localDateTime(initialValue) : ''); }, [initialValue]);
   return <input {...props} value={value} onChange={(event) => setValue(event.target.value)} />;
+}
+
+function SaveDonationButton({photoBusy, editing}: {photoBusy: boolean; editing: boolean}) {
+  const {pending} = useFormStatus();
+  return <button type="submit" disabled={pending || photoBusy} className="w-full rounded-full bg-brand-600 px-6 py-3 font-extrabold text-white shadow-soft hover:bg-brand-700 disabled:opacity-50 sm:w-auto">{photoBusy ? 'Preparing photo…' : pending ? 'Saving…' : editing ? 'Save changes' : 'Create draft'}</button>;
 }

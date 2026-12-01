@@ -1,0 +1,199 @@
+/* Additive fixes over original 0.3.1 style.css:
+   1. Scoped Venom-ink transparent-mask overlay & smooth Tab A9 animation support
+   2. Solid header hit-testing fix for .theme-control
+   3. Tablet-first layout optimization for Samsung Tab A9 (640px+ / 740px+) */
+
+:root,
+[data-theme='light'] {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --raised: #edf0f3;
+  --text: #19231e;
+  --muted: #5f6d66;
+  --line: #dce3df;
+  --accent: #146b49;
+  --on-accent: #ffffff;
+  --tint: #e6f3ec;
+  --warning: #fff1df;
+  --warning-text: #83551a;
+  --danger: #fbe8e6;
+  --danger-text: #a63a31;
+  --shadow: 0 8px 30px #15251c08;
+  --glass: #ffffffdf;
+  --chrome: #f6f7f9;
+  --hero-top: #ffffffbd;
+  --hero-bottom: #e4f3ecc9;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] {
+  --bg: #101214;
+  --surface: #191c1f;
+  --raised: #23282c;
+  --text: #f1f5f2;
+  --muted: #a4b1aa;
+  --line: #30373a;
+  --accent: #81e2ae;
+  --on-accent: #102c1e;
+  --tint: #203c30;
+  --warning: #3c3020;
+  --warning-text: #f0c68b;
+  --danger: #3f2728;
+  --danger-text: #ffb0a7;
+  --shadow: 0 8px 30px #00000020;
+  --glass: #191f22ed;
+  --chrome: #101214;
+  --hero-top: #203d33c9;
+  --hero-bottom: #172724e8;
+}
+
+/* Prevent sticky backdrop-filter pointer-interception on .theme-control */
+.app-header {
+  background: var(--chrome);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.theme-control {
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+}
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* Venom-ink transparent-mask overlay & edge canvas */
+.venom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+  color: var(--text);
+  will-change: clip-path;
+}
+
+.venom-overlay,
+.venom-overlay * {
+  pointer-events: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.venom-overlay .app-header,
+.venom-overlay .bottom-nav {
+  background: var(--bg) !important;
+}
+
+.venom-edge-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 951;
+  pointer-events: none;
+}
+
+/* LaunchIntro driven via requestAnimationFrame in LaunchIntro.tsx */
+.launch-intro {
+  animation: none !important;
+  cursor: pointer;
+}
+
+.launch-intro::before,
+.launch-intro::after {
+  display: none !important;
+  content: none !important;
+}
+
+.launch-ring {
+  position: absolute;
+  border: 1px solid #c5f46e26;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.launch-ring-a {
+  width: 74vmin;
+  height: 74vmin;
+  box-shadow: 0 0 0 28px #c5f46e08, 0 0 0 78px #80dba008, 0 0 70px #9ceca31c;
+}
+
+.launch-ring-b {
+  width: 92vmin;
+  height: 92vmin;
+}
+
+.launch-mark,
+.launch-wordmark,
+.launch-india {
+  animation: none !important;
+  will-change: transform, opacity;
+}
+
+/* Tablet optimization (Samsung Galaxy Tab A9 portrait & landscape) */
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  .cards .panel,
+  .cards .record {
+    margin: 0;
+    height: 100%;
+  }
+  .bottom-nav {
+    left: 50%;
+    right: auto;
+    width: min(560px, calc(100vw - 48px));
+    transform: translateX(-50%);
+    bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    padding: 8px 12px;
+  }
+}
+
+@media (min-width: 740px) {
+  main {
+    max-width: 1040px;
+    padding-inline: 32px;
+    padding-bottom: 112px;
+  }
+  .auth {
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 24px;
+    align-items: stretch;
+    padding-top: 10px;
+  }
+  .auth > .text-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding-block: 4px;
+  }
+  .auth-art,
+  .auth .panel {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .auth-footer {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+  .admin-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

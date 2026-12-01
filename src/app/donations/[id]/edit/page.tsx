@@ -1,6 +1,13 @@
+﻿import type { Metadata } from 'next';
 import { notFound, redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import DonationForm from '@/components/DonationForm';
+
+export const metadata: Metadata = {
+  title: 'Edit donation',
+  description: 'Update the quantity, freshness window or pickup details of a surplus food donation.',
+  robots: { index: false, follow: false },
+};
 
 export default async function EditDonationPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

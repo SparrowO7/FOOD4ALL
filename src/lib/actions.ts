@@ -393,8 +393,8 @@ export async function verifyNgo(id: string, approved: boolean) {
   if (!user) return { error: 'Please sign in.' };
   const { data: profile } = await supabase.from('profiles').select('role').eq('id', user.id).single();
   if (profile?.role !== 'admin') return { error: 'Only an administrator can review organisations.' };
-  const { data, error } = await supabase.from('ngos').update({ verification_status: approved ? 'verified' : 'rejected', verified_by: user.id, verified_at: new Date().toISOString() }).eq('id',id).select('id').maybeSingle();
-  if (error || !data) return { error: error?.message ?? 'Organisation not found.' };
+  const { data, error } = await supabase.from('ngos').update({ verification_status: approved ? 'verified' : 'rejected', verified_by: user.id, verified_at: new Date().toISOString() }).eq('id',id).eq('verification_status','pending').select('id').maybeSingle();
+  if (error || !data) return { error: error?.message ?? 'Organisation not found or already reviewed. Refresh to see the latest decision.' };
   revalidatePath('/dashboard');
   return { ok:true };
 }

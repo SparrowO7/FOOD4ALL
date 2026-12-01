@@ -1,44 +1,26 @@
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
-import type { ImpactSummary } from '@/types/database';
+import {createClient} from '@/lib/supabase/server';
+import type {ImpactSummary} from '@/types/database';
+import LandingMotion from '@/components/LandingMotion';
+import JourneyHero from '@/components/JourneyHero';
+import CountUp from '@/components/CountUp';
+import {IMPACT_LABELS} from '@/lib/impact-labels';
+import './story-refresh.css';
 
-export default async function HomePage() {
-  let impact: ImpactSummary | null = null;
-  try {
-    const supabase = await createClient();
-    const { data, error } = await supabase.rpc('public_impact').single();
-    if (!error && data) impact = data as ImpactSummary;
-  } catch { /* Unavailable counters must never be shown as invented impact. */ }
-  return <div className="home-refresh">
-    <section className="food-hero">
-      <div className="hero-story">
-        <span className="eyebrow"><span className="green-dot" /> GOOD FOOD. SHARED WITH CARE.</span>
-        <h1>A little extra.<br />A whole lot of<br /><em>difference.</em></h1>
-        <p>That extra meal can be someone’s next meal. Connect surplus food with local NGOs who collect it and distribute it with care.</p>
-        <div className="hero-actions"><Link className="food-button primary" href="/donations/new">Share food <span aria-hidden>↗</span></Link><Link className="food-button secondary" href="/donations">Find food <span aria-hidden>→</span></Link></div>
-        <div className="hero-footnote"><span className="mini-heart" aria-hidden>♡</span><span>For restaurants, communities & people who care.<br /><strong>A small action is a good place to start.</strong></span></div>
-      </div>
-      <div className="hero-photo-wrap">
-        {/* Editorial photograph, never presented as a real donation or beneficiary. */}
-        <img className="hero-food-photo" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85" alt="A colourful bowl of fresh vegetables and a prepared meal" fetchPriority="high" />
-        <span className="photo-caption">GOOD FOOD DESERVES A SECOND CHANCE</span>
-        <div className="meal-note"><span className="meal-note-icon" aria-hidden>↗</span><div><strong>From surplus to shared.</strong><p>One meal. One pickup. One connection.</p></div></div>
-        <span className="hero-stamp" aria-hidden>less waste<br /><b>more care</b><span>✳</span></span>
-      </div>
-    </section>
-    <div className="values-strip"><span>Food worth sharing</span><span aria-hidden>✳</span><span>People helping people</span><span aria-hidden>✳</span><span>Every handoff matters</span></div>
-    <section className="home-section" id="how-it-works">
-      <div className="section-heading"><div><span className="eyebrow">A SIMPLE WAY TO HELP</span><h2>Good intentions.<br />Real connections.</h2></div><p>You bring the food, your time, or your community.<br />Together, we help it go further.</p></div>
-      <div className="journey-grid">
-        {[{n:'01',icon:'↗',title:'Share what you have',text:'Post the food, quantity and pickup window. Let a local organisation know what’s available.',link:'Donate food',href:'/donations/new',tone:'peach'}, {n:'02',icon:'⌘',title:'Connect with an NGO',text:'NGOs claim a batch, check its label and collect directly from the lawn or donor.',link:'Join as an NGO',href:'/auth/signup',tone:'sage'}, {n:'03',icon:'♡',title:'Make the last mile count',text:'The NGO scans the QR and records servings, people reached and the distribution area.',link:'Join as an NGO',href:'/auth/signup',tone:'sand'}].map(x=><article className={`journey-card ${x.tone}`} key={x.n}><div className="journey-top"><span className="journey-icon" aria-hidden>{x.icon}</span><span>{x.n}</span></div><h3>{x.title}</h3><p>{x.text}</p><Link href={x.href}>{x.link}<span aria-hidden>↗</span></Link></article>)}
-      </div>
-    </section>
-    <section className="purpose-section">
-      <div className="purpose-visual"><img src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80" alt="Fresh vegetables arranged at a food market" loading="lazy" /><span className="purpose-label">A little care goes a long way.</span></div>
-      <div className="purpose-copy"><span className="eyebrow">BUILT AROUND PEOPLE</span><h2>More than a meal.<br />A bridge between us.</h2><p>Food4All India starts with a simple belief: good food and people who need it shouldn’t be so far apart.</p><p>We’re building a place for lawns, food donors and NGOs to find each other—and turn that belief into a collection, a recorded distribution, and a shared meal.</p><Link className="food-button primary" href="/auth/signup">Find your part <span aria-hidden>↗</span></Link><div className="care-detail"><span>✓ Clear pickup windows</span><span>✓ Private pickup addresses</span><span>✓ Recorded handovers</span></div></div>
-    </section>
-    <section className="impact-ribbon"><div><span className="eyebrow">SMALL ACTIONS ADD UP</span><h2>Our journey, so far.</h2><Link href="/impact">See the impact record →</Link></div>{impact ? <div className="impact-numbers">{[[impact.meals_served,'Servings recorded'],[impact.partner_ngos,'NGOs in handovers'],[impact.active_volunteers,'Volunteers on pickups']].map(([n,label])=><div key={label}><strong>{Number(n ?? 0).toLocaleString('en-IN')}</strong><span>{label}</span></div>)}</div>:<p className="impact-unavailable">The impact record is temporarily unavailable.<br />Every journey starts with a first meal.</p>}</section>
-    <section className="closing-invite"><span className="eyebrow">THERE’S A PLACE FOR YOU HERE</span><h2>Let’s put good food<br />to <em>good use.</em></h2><Link className="food-button primary" href="/donations/new">Share your first meal <span aria-hidden>↗</span></Link><p>Run a community organisation? <Link href="/auth/signup">Join as an NGO →</Link></p></section>
-    <p className="editorial-credit">Food photography: Unsplash. Images are illustrative, not live donation listings.</p>
-  </div>;
+export default async function HomePage(){
+ let impact:ImpactSummary|null=null;
+ try{const db=await createClient();const {data,error}=await db.rpc('public_impact').single();if(!error&&data)impact=data as ImpactSummary;}catch{/* Live numbers remain absent when unavailable. */}
+ const steps=[
+  {image:'packing',alt:'Vegetarian food packed into a takeaway box after a celebration',n:'01',tag:'THE SOURCE',title:'Extra food,\nnot extra waste.',desc:'A lawn or food donor records the batch, its quantity and a safe pickup window. Vegetarian food only.',meta:'DONOR · PACK & LABEL'},
+  {image:'pickup',alt:'A volunteer carrying a packed food box to a collection van',n:'02',tag:'THE CONNECTION',title:'A verified NGO\nsteps in.',desc:'An NGO claims the batch. Pickup details unlock for that organisation so it can collect directly.',meta:'NGO · CLAIM & COLLECT'},
+  {image:'handover',alt:'A volunteer handing a meal box to an elderly woman',n:'03',tag:'THE HANDOVER',title:'A scan closes\nthe loop.',desc:'The QR identifies the batch. The NGO records where it was served and the actual number of people reached.',meta:'NGO · SCAN & REPORT'},
+ ];
+ return <div className="new-landing"><LandingMotion/>
+  <JourneyHero/>
+  <section id="journey" className="nl-journey"><div className="nl-section-heading" data-reveal><span className="nl-label">01 / THE IDEA</span><h2>FROM EXTRA<br/>TO <em>ESSENTIAL.</em></h2><p>No complicated chain. One clear path from packed food to an NGO that can put it to use.</p></div><div className="nl-steps">{steps.map((s,i)=><article className="nl-step" data-reveal key={s.n}><div className="nl-step-photo"><img src={`/images/journey/${s.image}-1600.webp`} srcSet={`/images/journey/${s.image}-800.webp 800w, /images/journey/${s.image}-1600.webp 1600w`} sizes="(max-width: 650px) calc(100vw - 48px), (max-width: 900px) 45vw, 420px" alt={s.alt} width={1600} height={900} loading="lazy"/><span className="nl-step-photo-note">Illustrative</span></div><div className="nl-step-top"><span>{s.n} / 03</span><span className="nl-step-symbol" aria-hidden>{['↗','↝','✓'][i]}</span></div><span className="nl-step-tag">{s.tag}</span><h3>{s.title.split('\n').map((line,j)=><span key={j}>{line}<br/></span>)}</h3><p>{s.desc}</p><div className="nl-step-meta">{s.meta}<span>↗</span></div></article>)}</div></section>
+  <section className="mission-section bleed"><div className="mission-inner"><div className="mission-copy" data-reveal><span className="section-kicker">02 / WHY WE EXIST</span><h2>FOOD HAS VALUE.<br/><em>SO DOES EVERY LIFE.</em></h2><p>When a celebration ends, good food can still bring people together. We’re building a bridge from those who have extra to those who can share it with care.</p><Link href="/impact" className="mission-link">Explore our impact <span>↗</span></Link></div><div className="mission-image" data-reveal><img src="/images/journey/packing-1600.webp" alt="Illustrative image of vegetarian food being packed" loading="lazy"/><div className="mission-image-shade"/><div className="mission-stamp"><span>✳</span> GOOD FOOD<br/>GOES FURTHER</div><div className="mission-image-caption"><span>ANOTHER CHANCE<br/>FOR A GOOD MEAL.</span><small>ILLUSTRATIVE IMAGE / 01</small></div></div></div><div className="mission-ribbon"><span>GOOD FOOD</span><i>✳</i><span>SHARED WITH CARE</span><i>✳</i><span>REACHES SOMEONE</span><i>✳</i></div></section>
+  <section className="passport-section bleed"><div className="passport-inner"><div className="passport-copy" data-reveal><span className="section-kicker">03 / A JOURNEY YOU CAN FOLLOW</span><h2>EVERY BATCH<br/><em>HAS A STORY.</em></h2><p>From a donor’s kitchen to an NGO handover, a QR record helps keep the journey visible.</p><Link href="/impact" className="passport-link">See our impact record <span>↗</span></Link><div className="passport-metrics">{impact?<><div><strong><CountUp value={impact.meals_served??0}/></strong><span>{IMPACT_LABELS.meals_served}</span></div><div><strong><CountUp value={impact.partner_ngos??0}/></strong><span>{IMPACT_LABELS.partner_ngos}</span></div><div><strong><CountUp value={impact.active_volunteers??0}/></strong><span>{IMPACT_LABELS.active_volunteers}</span></div></>:<p>Impact numbers are temporarily unavailable.</p>}</div></div><div className="passport-visual" data-reveal><div className="passport-halo"/><article className="batch-card"><div className="batch-card-top"><span>✳ FOOD4ALL INDIA</span><span>ILLUSTRATIVE EXAMPLE</span></div><div className="batch-card-title"><div><small>THE JOURNEY OF A MEAL</small><h3>FOOD BATCH<br/><em>PASSPORT.</em></h3></div><div className="batch-code" aria-hidden="true"><span>✳</span></div></div><div className="batch-route"><div><i>01</i><strong>Packed</strong><small>Food is shared</small></div><div><i>02</i><strong>Collected</strong><small>NGO picks up</small></div><div><i>03</i><strong>Reported</strong><small>Handover recorded</small></div></div><div className="batch-card-foot"><span>ONE BATCH. ONE STORY.</span><span>↗</span></div></article><div className="passport-note"><span>✳</span><p>A QR links each batch to its record.<br/><small>Example only · Not a real batch</small></p></div></div></div></section>
+  <section className="action-section bleed"><div className="action-inner"><div className="action-heading" data-reveal><span className="section-kicker">A GOOD MEAL DESERVES A NEXT CHAPTER</span><h2>LET GOOD<br/>FOOD <em>MOVE.</em></h2><p>Whether you have food to share or can help it reach people, there’s a place for you here.</p></div><div className="action-cards" data-reveal><Link href="/donations/new" className="action-card action-donor"><div className="action-card-top"><span>01 / DONOR</span><span>↗</span></div><div className="action-icon" aria-hidden="true">✳</div><h3>Have extra food?</h3><p>Share a food batch and help give a good meal another destination.</p><strong>Share food <span>↗</span></strong></Link><Link href="/auth/signup" className="action-card action-ngo"><div className="action-card-top"><span>02 / NGO</span><span>↗</span></div><div className="action-icon" aria-hidden="true">↝</div><h3>Ready to help?</h3><p>Connect with Food4All to help food reach your community.</p><strong>Connect as an NGO <span>↗</span></strong></Link></div><p className="action-access">Donor and NGO access is currently restricted; partner verification is required.</p></div></section>
+ <p className="nl-photography-credit">Food photography from Unsplash. Illustrative images, not actual donation or beneficiary records.</p></div>;
 }
+

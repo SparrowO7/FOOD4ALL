@@ -1,0 +1,51 @@
+{
+  "seed_count": 20,
+  "seeds": [
+    20261013,
+    20261014,
+    20261015,
+    20261016,
+    20261017,
+    20261018,
+    20261019,
+    20261020,
+    20261021,
+    20261022,
+    20261023,
+    20261024,
+    20261025,
+    20261026,
+    20261027,
+    20261028,
+    20261029,
+    20261030,
+    20261031,
+    20261032
+  ],
+  "trials_per_seed": 200,
+  "configurations": 126,
+  "seed_rows": 2520,
+  "layout_area_km2": 16,
+  "bootstrap_samples": 5000,
+  "bootstrap_seed": 431,
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "seconds": 32.945,
+  "checks": {
+    "status": "passed",
+    "gamma_mean_m": 360.3336383323852,
+    "theoretical_mean_m": 360.67376022224084,
+    "near50_observed": 0.03178,
+    "near50_theoretical": 0.03201878382386436,
+    "checks": [
+      "radial_mean",
+      "radial_cdf",
+      "metric_bounds",
+      "memoization_invariance",
+      "first_release_pairing",
+      "grid_tie_example",
+      "exact_board_utility"
+    ]
+  },
+  "script_sha256": "7f57511cee9792276c612dd82fc3113459776564a6ac7faad69e179203448efb"
+}

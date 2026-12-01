@@ -1,9 +1,17 @@
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { signedMediaUrlMap } from '@/lib/media';
 import StatusBadge from '@/components/StatusBadge';
 import FoodTypeBadge from '@/components/FoodTypeBadge';
 import type { Donation } from '@/types/database';
+
+export const metadata: Metadata = {
+  title: 'Good food, ready to share',
+  description:
+    'Surplus vegetarian food currently listed on Food4All India, with freshness windows and collection details for verified NGOs.',
+  alternates: { canonical: '/donations' },
+};
 
 export default async function DonationsPage({
   searchParams,
@@ -54,11 +62,11 @@ export default async function DonationsPage({
         ))}
       </div>
 
-      {!user && <div className="rounded-2xl border border-[#dce2cf] bg-[#e9edde] p-8 text-[#29412e]"><p className="text-lg font-semibold">A little connection goes a long way.</p><p className="mt-2 max-w-lg text-sm leading-7">Sign in to see donation listings. Pickup details are shared only with the people coordinating each handover.</p><Link href="/auth/login" className="mt-5 inline-flex rounded-lg bg-[#294b35] px-5 py-3 text-sm font-semibold text-white">Sign in to find food →</Link></div>}
-      {error && <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-200">We couldn’t load the food listings. Please refresh and try again.</p>}
+      {!user && <div className="rounded-2xl border border-[#dce2cf] bg-[#e9edde] p-8 text-[#29412e]"><p className="text-lg font-semibold">A little connection goes a long way.</p><p className="mt-2 max-w-lg text-sm leading-7">Sign in to see donation listings. Pickup details are shared only with the people coordinating each handover.</p><Link href="/auth/login" className="mt-5 inline-flex rounded-lg bg-[#294b35] px-5 py-3 text-sm font-semibold text-white">Sign in to find food â†’</Link></div>}
+      {error && <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950/40 dark:text-red-200">We couldnâ€™t load the food listings. Please refresh and try again.</p>}
       {user && !data?.length && !error && (
         <div className="rounded-[20px] border border-dashed bg-white p-10 text-center shadow-soft dark:border-white/15 dark:bg-slate-900/60">
-          <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">🍱</div>
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900">ðŸ±</div>
           <p className="mt-3 font-bold dark:text-white">No donations yet</p>
           <p className="mx-auto mt-1 max-w-md text-sm text-slate-600 dark:text-slate-400">Nothing matches this view yet. Try another filter, or share food with your community.</p>
           <Link href="/donations/new" className="mt-4 inline-flex rounded-full bg-brand-600 px-5 py-2.5 text-sm font-extrabold text-white hover:bg-brand-700">Create donation</Link>

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { shrinkImage } from '@/lib/image-client';
 
 /**
@@ -16,12 +16,19 @@ export default function PhotoField({
   label,
   hint,
   disabled,
+  onProcessingChange,
 }: {
   name: string;
   label: string;
   hint?: string;
   disabled?: boolean;
+  onProcessingChange?: (processing: boolean) => void;
 }) {
+  const generation = useRef(0);
+  const processingChange = useRef(onProcessingChange);
+  processingChange.current = onProcessingChange;
+  const [processing, setProcessing] = useState(false);
+  useEffect(() => () => { generation.current++; processingChange.current?.(false); }, []);
   const [preview, setPreview] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -32,27 +39,39 @@ export default function PhotoField({
   async function onChange(event: React.ChangeEvent<HTMLInputElement>) {
     setError(null);
     const input = event.currentTarget;
+    const request = ++generation.current;
     const original = input.files?.[0];
-    if (!original) { setPreview(null); return; }
-
-    const prepared = await shrinkImage(original);
-
-    // Write the prepared file back into the input so the enclosing <form>
-    // submits it. `DataTransfer` is the only way to set `input.files`.
-    if (prepared !== original) {
-      const transfer = new DataTransfer();
-      transfer.items.add(prepared);
-      input.files = transfer.files;
-    }
-
-    if (prepared.size > 5 * 1024 * 1024) {
-      setError('That photo is still larger than 5 MB. Choose a smaller one.');
+    setPreview(null);
+    if (!original) { setProcessing(false); processingChange.current?.(false); return; }
+    if (!/^image\/(jpeg|png|webp)$/i.test(original.type)) {
       input.value = '';
-      setPreview(null);
+      setError('Choose a JPEG, PNG or WebP photo.');
+      setProcessing(false); processingChange.current?.(false);
       return;
     }
-
-    setPreview(URL.createObjectURL(prepared));
+    setProcessing(true); processingChange.current?.(true);
+    try {
+      const prepared = await shrinkImage(original);
+      // An older resize must never replace a newer selection or a cleared field.
+      if (request !== generation.current) return;
+      if (prepared.size > 5 * 1024 * 1024) {
+        input.value = '';
+        setError('That photo is still larger than 5 MB. Choose a smaller one.');
+        return;
+      }
+      if (prepared !== original) {
+        const transfer = new DataTransfer();
+        transfer.items.add(prepared);
+        input.files = transfer.files;
+      }
+      setPreview(URL.createObjectURL(prepared));
+    } catch {
+      if (request !== generation.current) return;
+      input.value = '';
+      setError('Could not prepare the photo. Please choose it again.');
+    } finally {
+      if (request === generation.current) { setProcessing(false); processingChange.current?.(false); }
+    }
   }
 
   return (
@@ -66,10 +85,12 @@ export default function PhotoField({
           accept="image/jpeg,image/png,image/webp"
           capture="environment"
           disabled={disabled}
+          aria-busy={processing}
           onChange={onChange}
           className="mt-2 block w-full text-sm text-slate-700 file:mr-3 file:rounded-full file:border-0 file:bg-slate-900 file:px-4 file:py-2 file:text-sm file:font-bold file:text-white disabled:opacity-50 dark:text-slate-200 dark:file:bg-white dark:file:text-slate-900"
         />
       </label>
+      {processing && <p role="status" className="mt-2 text-sm">Preparing photo… Please wait before saving.</p>}
       {preview && (
         <div className="mt-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}

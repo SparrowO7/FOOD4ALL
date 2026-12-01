@@ -1,8 +1,15 @@
+﻿import type { Metadata } from 'next';
 import SaveForm from '@/components/SaveForm';
 import PageIntro from '@/components/PageIntro';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { updateProfile, updateVolunteerLocation, updateNgoProfile } from '@/lib/actions';
+
+export const metadata: Metadata = {
+  title: 'Profile',
+  description: 'Your Food4All India account details and organisation profile.',
+  robots: { index: false, follow: false },
+};
 
 export default async function ProfilePage() {
   const supabase = await createClient();

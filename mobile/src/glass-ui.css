@@ -1,0 +1,134 @@
+:root {
+  --glass-fill: #f7fbf0c9;
+  --glass-edge: #ffffffa6;
+  --glass-shine: #ffffff70;
+  --glass-shadow: #14231918;
+}
+
+:root[data-theme='dark'] {
+  --glass-fill: #17221fd1;
+  --glass-edge: #e6ffe429;
+  --glass-shine: #ffffff17;
+  --glass-shadow: #00000038;
+}
+
+.app-header,
+.bottom-nav {
+  border-color: color-mix(in srgb, var(--accent) 24%, transparent);
+  background:
+    linear-gradient(105deg, color-mix(in srgb, var(--accent) 19%, transparent), transparent 38%, var(--glass-shine)),
+    color-mix(in srgb, var(--bg) 72%, transparent);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 6px 24px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(15px) saturate(1.7);
+  backdrop-filter: blur(15px) saturate(1.7);
+}
+
+.bottom-nav {
+  bottom: max(8px, env(safe-area-inset-bottom));
+  left: max(10px, calc((100% - 640px) / 2));
+  right: max(10px, calc((100% - 640px) / 2));
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  border-radius: 24px;
+}
+
+.bottom-nav button.active > span {
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+}
+
+@supports not (color: color-mix(in srgb, red, blue)) {
+  .app-header,
+  .bottom-nav {
+    background: var(--glass-fill);
+    border-color: var(--glass-edge);
+  }
+}
+
+.intro,
+.auth-art,
+.panel,
+.food-card,
+.record,
+.stats > div,
+.notice,
+.actions,
+.empty,
+.admin-tabs,
+.login-roles,
+.use-before {
+  background-color: var(--glass-fill);
+  background-image: linear-gradient(145deg, var(--glass-shine), transparent 46%);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 14px 34px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+
+.intro,
+.auth-art {
+  background-image:
+    linear-gradient(145deg, var(--glass-shine), transparent 48%),
+    linear-gradient(135deg, var(--hero-top), var(--hero-bottom));
+}
+
+.theme-control,
+.refresh {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--glass-fill);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 8px 22px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+}
+
+.theme-control::before,
+.refresh::before {
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: linear-gradient(145deg, var(--glass-shine), transparent 58%);
+  content: '';
+  pointer-events: none;
+}
+
+.theme-control svg,
+.refresh svg {
+  position: relative;
+  z-index: 1;
+  transition: transform 620ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.theme-control[aria-pressed='true'] svg {
+  transform: rotate(-28deg) scale(1.06);
+}
+
+.food-card,
+.record,
+.theme-control,
+.refresh {
+  transition: transform 260ms cubic-bezier(.16, 1, .3, 1), box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.food-card:active,
+.record:active {
+  transform: scale(.988);
+  box-shadow: inset 0 1px 0 var(--glass-shine), 0 5px 14px var(--glass-shadow);
+}
+
+@media (min-width: 760px) {
+  main {
+    max-width: 850px;
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-control svg,
+  .refresh svg,
+  .food-card,
+  .record {
+    transition: none;
+  }
+}

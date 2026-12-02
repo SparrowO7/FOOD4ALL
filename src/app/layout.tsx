@@ -29,13 +29,40 @@ const darker = Darker_Grotesque({
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://food4all.tech';
 
+const SITE_TITLE = 'Food4All India — food donation & surplus food rescue';
+
 const SITE_DESCRIPTION =
-  'Food4All India connects lawns and vegetarian food donors with verified NGOs for direct collection, QR batch tracking and recorded distribution.';
+  'Food donation made simple: Food4All India connects lawns and vegetarian food donors with verified NGOs for direct collection, QR batch tracking and recorded distribution.';
+
+// Organization + WebSite structured data, so search engines can tie the brand
+// name, site and logo together.
+const SITE_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Food4All India',
+      url: SITE_URL,
+      logo: `${SITE_URL}/opengraph-image`,
+      description: SITE_DESCRIPTION,
+      areaServed: 'IN',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: 'Food4All India',
+      url: SITE_URL,
+      inLanguage: 'en-IN',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Food4All India — surplus food, rescued before it spoils',
+    default: SITE_TITLE,
     // Pages set a bare title ("Our impact"); the brand is appended here so no
     // page has to repeat it and none of them double it up.
     template: '%s · Food4All India',
@@ -43,6 +70,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   applicationName: 'Food4All India',
   keywords: [
+    'food donation',
+    'donate food',
+    'donate surplus food',
     'surplus food',
     'food rescue',
     'food donation India',
@@ -50,18 +80,17 @@ export const metadata: Metadata = {
     'FSSAI surplus food',
     'wedding food donation',
   ],
-  alternates: { canonical: '/' },
   openGraph: {
     type: 'website',
     siteName: 'Food4All India',
     locale: 'en_IN',
     url: SITE_URL,
-    title: 'Food4All India — surplus food, rescued before it spoils',
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Food4All India — surplus food, rescued before it spoils',
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
 };
@@ -74,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${archivo.variable} ${darker.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }} />
       </head>
       <body className="premium-bg min-h-screen text-slate-900 antialiased dark:text-slate-100">
         <ThemeProvider>
@@ -83,7 +113,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-[2fr_1fr_1fr] sm:px-6">
               <div><a href="/" className="text-2xl font-bold tracking-tight">food4all. <span className="text-xs tracking-[.15em]">INDIA</span></a><p className="mt-3 max-w-xs text-xs leading-7 opacity-75">Good food. Shared with care.<br />Connecting people who have a little extra with people who can help it reach further.</p></div>
               <div className="space-y-3 text-xs"><h2 className="mb-4 font-bold">Make a difference</h2><a className="block" href="/donations/new">Share food ↗</a><a className="block" href="/donations">Find food ↗</a><a className="block" href="/auth/signup">Join the community ↗</a></div>
-              <div className="space-y-3 text-xs"><h2 className="mb-4 font-bold">Get to know us</h2><a className="block" href="/#journey">How it works</a><a className="block" href="/impact">Our impact</a><a className="block" href="/dashboard">Your dashboard</a></div>
+              <div className="space-y-3 text-xs"><h2 className="mb-4 font-bold">Get to know us</h2><a className="block" href="/#journey">How it works</a><a className="block" href="/food-donation">Food donation guide</a><a className="block" href="/impact">Our impact</a><a className="block" href="/dashboard">Your dashboard</a></div>
             </div><div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 border-t border-[#83925330] px-4 py-5 text-[10px] opacity-70 sm:px-6"><span>© {new Date().getFullYear()} Food4All India</span><span>Built with care. Starting with our community.</span></div>
           </footer>
         </ThemeProvider>

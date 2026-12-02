@@ -8,6 +8,17 @@ export const metadata: Metadata = {
   description:
     'Meals rescued, NGOs served and kilograms of surplus food recorded on Food4All India — every handover counted.',
   alternates: { canonical: '/impact' },
+  openGraph: {
+    title: 'Our impact · Food4All India',
+    description:
+      'Meals rescued, NGOs served and kilograms of surplus food recorded on Food4All India — every handover counted.',
+    url: '/impact',
+  },
+  twitter: {
+    title: 'Our impact · Food4All India',
+    description:
+      'Meals rescued, NGOs served and kilograms of surplus food recorded on Food4All India — every handover counted.',
+  },
 };
 
 export default async function ImpactPage() {

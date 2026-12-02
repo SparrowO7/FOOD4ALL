@@ -11,6 +11,17 @@ export const metadata: Metadata = {
   description:
     'Surplus vegetarian food currently listed on Food4All India, with freshness windows and collection details for verified NGOs.',
   alternates: { canonical: '/donations' },
+  openGraph: {
+    title: 'Good food, ready to share · Food4All India',
+    description:
+      'Surplus vegetarian food currently listed on Food4All India, with freshness windows and collection details for verified NGOs.',
+    url: '/donations',
+  },
+  twitter: {
+    title: 'Good food, ready to share · Food4All India',
+    description:
+      'Surplus vegetarian food currently listed on Food4All India, with freshness windows and collection details for verified NGOs.',
+  },
 };
 
 export default async function DonationsPage({

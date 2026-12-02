@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {createClient} from '@/lib/supabase/server';
 import type {ImpactSummary} from '@/types/database';
@@ -6,6 +7,12 @@ import JourneyHero from '@/components/JourneyHero';
 import CountUp from '@/components/CountUp';
 import {IMPACT_LABELS} from '@/lib/impact-labels';
 import './story-refresh.css';
+
+// The canonical lives here, not in the root layout: metadata is inherited, so a
+// canonical set there would hand every route the homepage URL.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export default async function HomePage(){
  let impact:ImpactSummary|null=null;

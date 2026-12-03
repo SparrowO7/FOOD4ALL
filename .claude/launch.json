@@ -6,6 +6,22 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 3000
+    },
+    {
+      "name": "seo-preview",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-Command",
+        "Get-Content .env.local | ForEach-Object { if ($_ -match '^\\s*([^#=]+)=(.*)$') { [Environment]::SetEnvironmentVariable($matches[1].Trim(), $matches[2].Trim(), 'Process') } }; Set-Location artifacts/production-landing-seo-preview; npx next dev --port 3111"
+      ],
+      "port": 3111
+    },
+    {
+      "name": "mobile-app",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "mobile", "run", "dev", "--", "--port", "5174"],
+      "port": 5174
     }
   ]
 }

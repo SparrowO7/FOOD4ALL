@@ -1,4 +1,6 @@
-param([string]$Apk = (Join-Path $PSScriptRoot '../../artifacts/Food4All-India-Rust-0.3.8.apk'),
+# Defaults to the most recently built APK in artifacts/.
+param([string]$Apk = ((Get-ChildItem (Join-Path $PSScriptRoot '../../artifacts') -Filter 'Food4All-India-*.apk' |
+        Sort-Object LastWriteTime -Descending | Select-Object -First 1).FullName),
       [string]$AndroidSdk = "$env:LOCALAPPDATA\Android\Sdk",
       [string]$JavaHome = 'C:\Program Files\Android\Android Studio\jbr')
 $ErrorActionPreference='Stop'

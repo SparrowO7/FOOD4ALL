@@ -96,6 +96,13 @@ function drawSymbioteInk(
   ctx.lineWidth = 16 * edgeFade;
   ctx.stroke();
 
+  // One mid-tone pass between the black body and the bright line, so the edge
+  // reads as thick ink rather than a drawn outline.
+  ctx.globalAlpha = 0.55 * edgeFade;
+  ctx.strokeStyle = toDark ? '#102a1c' : '#1f4631';
+  ctx.lineWidth = 7 * edgeFade;
+  ctx.stroke();
+
   ctx.globalAlpha = 0.85 * edgeFade;
   ctx.strokeStyle = '#C5F46E';
   ctx.lineWidth = 3.2 * edgeFade;
@@ -103,6 +110,7 @@ function drawSymbioteInk(
 
   if (t > 0.06 && t < 0.9) {
     const dropFade = Math.sin(Math.PI * Math.min(1, t / 0.9));
+    const canEllipse = typeof ctx.ellipse === 'function';
     for (let k = 0; k < 10; k++) {
       const angle = (k / 10) * Math.PI * 2 + seed * 0.75;
       const dist = baseR * (1.08 + 0.16 * Math.abs(Math.sin(k * 2.2 + t * 4.2)));
@@ -111,7 +119,9 @@ function drawSymbioteInk(
       const radius = (5 + (k % 3) * 2.5) * dropFade;
 
       ctx.beginPath();
-      ctx.arc(dx, dy, radius, 0, Math.PI * 2);
+      // Stretched along its own direction of travel: a flung drop, not a dot.
+      if (canEllipse) ctx.ellipse(dx, dy, radius * 1.3, radius * 0.82, angle, 0, Math.PI * 2);
+      else ctx.arc(dx, dy, radius, 0, Math.PI * 2);
       ctx.fillStyle = toDark ? '#07110D' : '#163326';
       ctx.globalAlpha = 0.9 * dropFade;
       ctx.fill();
@@ -124,6 +134,20 @@ function drawSymbioteInk(
     }
   }
   ctx.restore();
+}
+
+/** Older Android WebViews reject a fill-rule inside polygon(), so we check. */
+function supportsEvenOddClip(): boolean {
+  try {
+    return (
+      typeof CSS !== 'undefined' &&
+      typeof CSS.supports === 'function' &&
+      (CSS.supports('clip-path', 'polygon(evenodd, 0px 0px, 1px 0px, 1px 1px)') ||
+        CSS.supports('-webkit-clip-path', 'polygon(evenodd, 0px 0px, 1px 0px, 1px 1px)'))
+    );
+  } catch {
+    return false;
+  }
 }
 
 export function ThemeControl() {
@@ -186,7 +210,11 @@ export function ThemeControl() {
     setTheme(nextTheme);
 
     const seed = Math.random() * Math.PI * 2;
-    const duration = 700;
+    const useClip = supportsEvenOddClip();
+    // Dev only: ?inkslow plays the spread in slow motion so it can be judged.
+    const slowMo =
+      import.meta.env.DEV && new URLSearchParams(window.location.search).has('inkslow');
+    const duration = slowMo ? 3400 : 740;
     const start = performance.now();
     const toDark = nextTheme === 'dark';
     let rafId = 0;
@@ -204,19 +232,31 @@ export function ThemeControl() {
 
     const failsafe = window.setTimeout(cleanup, duration + 260);
 
+    const style = overlay.style as CSSStyleDeclaration & Record<string, string>;
+
     function step(now: number) {
       if (cleaned) return;
       try {
         const t = Math.max(0, Math.min(1, (now - start) / duration));
         const pts = sampleVenomContour(t, ox, oy, maxR, seed);
-        const holeCoordStr = pts
-          .map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`)
-          .join(', ');
-        const first = `${pts[0][0].toFixed(1)}px ${pts[0][1].toFixed(1)}px`;
-        const clipStr = `polygon(evenodd, 0px 0px, ${w}px 0px, ${w}px ${h}px, 0px ${h}px, 0px 0px, ${holeCoordStr}, ${first}, 0px 0px)`;
 
-        overlay.style.clipPath = clipStr;
-        (overlay.style as unknown as Record<string, string>).webkitClipPath = clipStr;
+        if (useClip) {
+          const holeCoordStr = pts
+            .map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`)
+            .join(', ');
+          const first = `${pts[0][0].toFixed(1)}px ${pts[0][1].toFixed(1)}px`;
+          const clipStr = `polygon(evenodd, 0px 0px, ${w}px 0px, ${w}px ${h}px, 0px ${h}px, 0px 0px, ${holeCoordStr}, ${first}, 0px 0px)`;
+          style.clipPath = clipStr;
+          style.webkitClipPath = clipStr;
+        } else {
+          // No fill-rule support on this WebView: open the hole with a mask
+          // instead. The ink drawn on the canvas still carries the shape.
+          const ease = 1 - Math.pow(1 - t, 2.2);
+          const r = Math.max(2, ease * maxR);
+          const maskStr = `radial-gradient(circle at ${ox.toFixed(1)}px ${oy.toFixed(1)}px, rgba(0,0,0,0) ${r.toFixed(1)}px, rgba(0,0,0,1) ${(r + 1.5).toFixed(1)}px)`;
+          style.maskImage = maskStr;
+          style.webkitMaskImage = maskStr;
+        }
 
         if (ctx) {
           drawSymbioteInk(ctx, pts, t, ox, oy, w, h, maxR, seed, toDark);

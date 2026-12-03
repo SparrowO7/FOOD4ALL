@@ -59,3 +59,7 @@ public/videos/
 .vercel
 .env*
 mobile/android/keystore.properties
+
+# Internal security review. Findings about weaknesses that are still open
+# must not be published to a public repository; the file stays on the machine.
+SECURITY_REVIEW.md

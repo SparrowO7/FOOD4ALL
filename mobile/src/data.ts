@@ -6,7 +6,9 @@ export const db=createClient(url,key,{auth:{persistSession:true,autoRefreshToken
 export type Row=Record<string,any>;
 export function unwrap(response:{data?:unknown;error: {message:string}|null}):any{if(response.error)throw new Error(response.error.message);return response.data;}
 export async function rpc(name:string,params:Record<string,unknown>){return unwrap(await db.rpc(name,params));}
-export async function photoUrl(path:string|null|undefined,proof=false){if(!path)return null;if(/^https:\/\//.test(path))return path;return unwrap(await db.storage.from(proof?'delivery-proofs':'donation-photos').createSignedUrl(path,1800))?.signedUrl??null;}
+// Only objects in our private buckets are shown. An external URL in photo_url would be
+// fetched by every viewer's phone, telling whoever wrote it each viewer's IP address.
+export async function photoUrl(path:string|null|undefined,proof=false){if(!path)return null;if(/^[a-z][a-z0-9+.-]*:/i.test(path))return null;return unwrap(await db.storage.from(proof?'delivery-proofs':'donation-photos').createSignedUrl(path,1800))?.signedUrl??null;}
 export async function uploadPhoto(id:string,file:File){const small=await shrinkImage(file);if(!['image/jpeg','image/png','image/webp'].includes(small.type)||small.size>5*1024*1024)throw new Error('Choose a JPEG, PNG or WebP photo under 5 MB.');const ext=small.type==='image/png'?'png':small.type==='image/webp'?'webp':'jpg';const path=`${id}/${crypto.randomUUID()}.${ext}`;unwrap(await db.storage.from('donation-photos').upload(path,small,{contentType:small.type}));unwrap(await db.from('donations').update({photo_url:path}).eq('id',id));}
 export async function getBatch(id:string){let food=unwrap(await db.from('donations').select('*').eq('id',id).maybeSingle()) as Row|null;
 if(!food)food=unwrap(await db.from('donations_public').select('*').eq('id',id).maybeSingle()) as Row|null;

@@ -1,7 +1,8 @@
 import {createClient} from '@supabase/supabase-js';import {readFileSync} from 'node:fs';
 const env=Object.fromEntries(readFileSync('.env.local','utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1)]));
 const make=()=>createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{auth:{persistSession:false}});
-const donor=make(),ngo=make();for(const [client,email] of [[donor,'demo.donor@food4all.dev'],[ngo,'demo.ngo@food4all.dev']]){const {error}=await client.auth.signInWithPassword({email,password:'Food4All!demo123'});if(error)throw error;}
+const DEMO_PASSWORD=process.env.DEMO_PASSWORD||env.DEMO_PASSWORD;if(!DEMO_PASSWORD)throw new Error('Missing DEMO_PASSWORD in .env.local');
+const donor=make(),ngo=make();for(const [client,email] of [[donor,'demo.donor@food4all.dev'],[ngo,'demo.ngo@food4all.dev']]){const {error}=await client.auth.signInWithPassword({email,password:DEMO_PASSWORD});if(error)throw error;}
 const {data:{user}}=await donor.auth.getUser();const now=Date.now(),time=x=>new Date(now+x).toISOString();
 const {data:d,error}=await donor.from('donations').insert({donor_id:user.id,title:'DEMO — photo upload verification',food_type:'veg',is_cooked:false,quantity_desc:'Test image only; no real food',servings_estimate:0,best_before:time(7200000),pickup_address:'DEMO campus location',pickup_lat:26.8467,pickup_lng:80.9462,pickup_window_start:time(0),pickup_window_end:time(3600000),vegetarian_confirmed:true,not_previously_served:true,status:'draft'}).select('id').single();if(error)throw error;
 const bytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aYz8AAAAASUVORK5CYII=','base64');const path=`${d.id}/${crypto.randomUUID()}.png`;

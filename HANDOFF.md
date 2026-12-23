@@ -199,7 +199,7 @@ npm run dev                        # http://localhost:3000
 node scripts/e2e-test.mjs
 ```
 
-Demo logins — password `Food4All!demo123` for all four:
+Demo logins — one password for all four, kept private and not stored in this repo:
 `demo.donor@food4all.dev`, `demo.ngo@food4all.dev`,
 `demo.volunteer@food4all.dev`, `demo.admin@food4all.dev`
 

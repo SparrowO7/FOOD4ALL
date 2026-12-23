@@ -68,7 +68,7 @@ privilege escalation are all rejected.
 
 ## Demo logins
 
-Password for all four: `Food4All!demo123`
+Password for all four: the `demo_password` you set in the seed before running it (never commit it).
 
 | Email | Role |
 |---|---|

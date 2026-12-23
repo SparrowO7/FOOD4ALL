@@ -52,7 +52,12 @@ const DEMO = {
   volunteer: 'demo.volunteer@food4all.dev',
   admin: 'demo.admin@food4all.dev',
 };
-const DEMO_PASSWORD = 'Food4All!demo123';
+// Never hard-code this: the repository is public.
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD || env.DEMO_PASSWORD;
+if (!DEMO_PASSWORD) {
+  console.error('Missing DEMO_PASSWORD in .env.local (password of the demo accounts)');
+  process.exit(1);
+}
 
 /**
  * Sign in as the seeded demo account for a role. If the seed has not been run,

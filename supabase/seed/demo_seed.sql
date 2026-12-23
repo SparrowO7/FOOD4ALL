@@ -16,7 +16,10 @@
 --
 -- Idempotent: safe to run more than once.
 --
--- Login for all four:  password  Food4All!demo123
+-- Before running, set demo_password below to a private password of your own.
+-- Never commit it: this repository is public. The seed stops if it is not set.
+--
+-- Accounts:
 --   demo.donor@food4all.dev      (donor)
 --   demo.ngo@food4all.dev        (ngo)
 --   demo.volunteer@food4all.dev  (volunteer)
@@ -26,7 +29,12 @@
 do $$
 declare
   r record;
+  demo_password text := 'REPLACE_WITH_YOUR_OWN_PASSWORD';
 begin
+  if demo_password like 'REPLACE\_WITH%' then
+    raise exception 'Set demo_password in this seed before running it';
+  end if;
+
   for r in
     select * from (values
       ('11111111-1111-4111-8111-111111111111'::uuid, 'demo.donor@food4all.dev',     'donor',     'Sunrise Banquet Hall'),
@@ -45,7 +53,7 @@ begin
     ) values (
       '00000000-0000-0000-0000-000000000000', r.id, 'authenticated', 'authenticated',
       r.email,
-      extensions.crypt('Food4All!demo123', extensions.gen_salt('bf')),
+      extensions.crypt(demo_password, extensions.gen_salt('bf')),
       now(),
       '{"provider":"email","providers":["email"]}'::jsonb,
       jsonb_build_object('role', r.role, 'full_name', r.name, 'phone', '9000000000'),

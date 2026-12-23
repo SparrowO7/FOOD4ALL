@@ -1936,7 +1936,7 @@ Step 11 aur 12 mein, agar attack **galti se succeed** ho jaata, to test usko **w
 insert into auth.users (id, email, encrypted_password, email_confirmed_at,
                         confirmation_token, recovery_token, email_change, email_change_token_new, ...)
 values ('1111...', 'demo.donor@food4all.dev',
-        extensions.crypt('Food4All!demo123', extensions.gen_salt('bf')),
+        extensions.crypt('REPLACE_WITH_YOUR_OWN_PASSWORD', extensions.gen_salt('bf')),
         now(),              -- ← pehle se confirmed
         '', '', '', '',     -- ← khaali string, NULL nahi!
         ...);
@@ -2114,7 +2114,7 @@ Food4all/
 └── Food4All_Build_Notes.md          ← yeh file
 ```
 
-**Demo logins** (password: `Food4All!demo123`)
+**Demo logins** (password: kept private, not stored in this repo)
 
 | Role | Email |
 |---|---|

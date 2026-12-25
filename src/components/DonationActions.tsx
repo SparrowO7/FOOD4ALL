@@ -32,11 +32,11 @@ const REJECT_REASONS: FailureReason[] = [
 ];
 
 export default function DonationActions({
-  id, status, role, isOwner, isClaimingNgo, isAssignedVolunteer, volunteers = [],
+  id, status, role, isOwner, isClaimingNgo, isAssignedVolunteer, awaitingDistribution = false, volunteers = [],
 }: {
   volunteers?: {id:string;full_name:string;vehicle_type:string}[];
   id: string; status: DonationStatus; role: string | null;
-  isOwner: boolean; isClaimingNgo: boolean; isAssignedVolunteer: boolean;
+  isOwner: boolean; isClaimingNgo: boolean; isAssignedVolunteer: boolean; awaitingDistribution?: boolean;
 }) {
   const router = useRouter();
   const [msg, setMsg] = useState<string | null>(null);
@@ -100,7 +100,7 @@ export default function DonationActions({
         {status === 'claimed' && (isClaimingNgo || admin) && <Btn to="available" label="Release back to Available" cls={ghost} />}
         {status === 'pickup_scheduled' && isAssignedVolunteer && <Btn to="picked_up" label="Mark picked up" cls="bg-orange-600 text-white hover:bg-orange-700" />}
         {status === 'picked_up' && isAssignedVolunteer && <Btn to="delivered" label="Mark delivered (+ proof next step)" cls="bg-purple-600 text-white hover:bg-purple-700" />}
-        {status === 'delivered' && (isClaimingNgo || admin) && <Btn to="completed" label="Confirm receipt → Completed" cls="bg-emerald-600 text-white hover:bg-emerald-700" />}
+        {status === 'delivered' && !awaitingDistribution && (isClaimingNgo || admin) && <Btn to="completed" label="Confirm receipt → Completed" cls="bg-emerald-600 text-white hover:bg-emerald-700" />}
         {canCancel && <EndBtn to="cancelled" label={status === 'pickup_scheduled' ? 'Cancel pickup' : 'Cancel'} cls={ghost} />}
         {canReject && <EndBtn to="rejected" label="Reject food" cls="bg-rose-600 text-white hover:bg-rose-700" />}
       </div>

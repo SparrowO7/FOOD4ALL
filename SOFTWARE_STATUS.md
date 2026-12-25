@@ -1,3 +1,27 @@
+# Current software readiness — 22 December 2026
+
+Everything below the line is the earlier 4 November record. Where the two differ, this section is current.
+
+## Checked today (local only)
+
+- Typecheck and production build pass; the mobile web bundle builds.
+- 70 local checks pass: database security 38, direct NGO 18, vegetarian 6, photo field and QR 8. They apply every migration through 0023 on an isolated test database.
+- Fixed: the three database test scripts did not create `service_role`, so they stopped at migration 0023.
+- Fixed: phones can now offer the gallery as well as the camera for food and handover photos.
+- npm audit: website 0. Mobile runtime dependencies 0; 7 remain in the mobile build tooling (`@capacitor/cli` chain). The only offered fix is a breaking downgrade, so it was not applied.
+
+## Not checked today
+
+- Hosted database and live site. The commit for 0023 says it was applied and verified there; this review did not confirm it.
+- Signed-in donor to NGO to QR flow on staging, and the APK on a real phone.
+- The APK was not rebuilt after the mobile dependency update.
+
+## Still open
+
+- Donor/NGO enrolment decision (admin-only access is intentional for now), a pilot NGO, expiry scheduling, backup/restore and monitoring.
+
+---
+
 # Current software readiness — 4 November 2026
 
 Status: NOT yet ready to call the complete software finished. Continue software work before onboarding external lawns/NGOs. No production or hosted database changes were made during this review.
@@ -61,3 +85,11 @@ Status: NOT yet ready to call the complete software finished. Continue software 
 Not yet production-ready: full signed-in browser/mobile lifecycle, hosted concurrency and failure recovery, secure photo upload, notifications, admin verification UI, real NGO pilot, dependency vulnerability triage (npm install reported 3 moderate/7 high), backups/operational checks. Verification enforcement currently uses the SQL/dashboard admin route. Delivery records are volunteer-reported and NGO-confirmed; photos are not implemented by this patch.
 
 Existing user changes and research files were preserved. No commit or deployment made.
+
+## 22 Dec 2026: Food4All carries the food (local only)
+- Pilot route: NGO claims → admin confirms pickup from the lawn → NGO confirms receipt → NGO records distribution. Each step stores its own time in `donation_events`. The older direct NGO collection route still works.
+- Status-change notifications also go to every admin, never to the person who made the change.
+- Files: migration `0024_carried_delivery.sql`, `NgoDistribution.tsx`, `TraceTimeline.tsx`, donation, trace and dashboard pages, `mobile/src/main.tsx`.
+- Verified: 22 new database checks (`scripts/carried-delivery-test.mjs`), full `npm test`, typecheck, website build, mobile web build. Screens not clicked through while signed in; APK not rebuilt.
+- 0024 is NOT applied to hosted Supabase. Apply 0024 before deploying this code. Logins remain admin-only.
+- Notifications appear on the website dashboard only; there is no phone push or mobile notification screen. Automatic expiry is not scheduled.

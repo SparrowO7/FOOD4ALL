@@ -1,0 +1,164 @@
+/* The wedding-lawn scene: opening film, first screen, log in, empty states and the served plate. Loaded last. */
+@font-face{font-family:Archivo;src:url(./assets/archivo-latin.woff2) format('woff2');font-weight:100 900;font-display:block}
+
+/* Shared scene */
+.scene,.scene-breath,.scene-img,.petals,.hello-scene,.hello-shade,.opening-film{position:absolute;inset:0;width:100%;height:100%}
+.scene{overflow:hidden}
+.scene-img,.opening-film{object-fit:cover;display:block}
+.scene-breath{transition:translate .5s ease-out,scale 1.8s cubic-bezier(.35,0,.2,1)}
+.scene[data-still=false] .scene-breath{scale:1.03;translate:calc(var(--tx,0)*-9px) calc(var(--ty,0)*-7px)}
+.scene[data-still=false][data-turning=false] .scene-breath{animation:breathe 16s ease-in-out infinite alternate}
+/* The thali turning in 3D: a film laid exactly over the picture it starts from */
+.scene-turn{opacity:0;transition:opacity .3s linear}
+.scene-turn[data-on=true]{opacity:1}
+@keyframes breathe{from{transform:none}to{transform:scale(1.045)}}
+.lights{mix-blend-mode:screen;-webkit-mask-image:linear-gradient(#000 12%,transparent 24%);mask-image:linear-gradient(#000 12%,transparent 24%);opacity:0;animation:twinkle 3.4s ease-in-out infinite alternate}
+.lights-b{animation-duration:4.7s;animation-delay:-2.1s;filter:hue-rotate(-8deg)}
+@keyframes twinkle{from{opacity:0}to{opacity:.62}}
+.petals{pointer-events:none}
+
+.wordmark{position:absolute;margin:0;left:0;right:0;top:17%;text-align:center;font:800 clamp(46px,14.5vw,86px)/1 Archivo,system-ui,sans-serif;letter-spacing:-.045em;color:#fff4dc;text-shadow:0 2px 34px #04100ab0;transition:opacity .35s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.wordmark span{display:inline-block}
+
+/* Opening film */
+.opening{position:fixed;inset:0;z-index:100;overflow:hidden;background:#06140d;opacity:1;transition:opacity .45s}
+.opening[data-phase=leaving]{opacity:0;pointer-events:none}
+.opening[data-phase=film] .scene{visibility:hidden}
+.opening .wordmark span{animation:letter .62s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(1.7s + var(--i)*38ms)}
+.opening[data-phase=film][data-playing=false] .wordmark span{animation-play-state:paused}
+.opening[data-phase=still] .wordmark span{animation-delay:calc(.15s + var(--i)*38ms)}
+@keyframes letter{from{opacity:0;transform:translateY(.42em);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+
+/* First screen */
+.hello{position:fixed;inset:0;z-index:40;overflow:hidden;background:#06140d;color:#fff8e9;--accent:#c5f46e;--on-accent:#142c1b}
+.hello-scene{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.hello-shade{pointer-events:none;background:linear-gradient(transparent 48%,#06140dd9 66%,#06140d 88%);transition:opacity .5s}
+.hello-copy{position:absolute;left:0;right:0;bottom:0;padding:0 24px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;align-items:center;text-align:center}
+.hello-copy h1{margin:0;font:700 clamp(30px,8.8vw,46px)/1.06 Archivo,system-ui,sans-serif;letter-spacing:-.032em;color:#fff8e9}
+.hello-copy h1 span{display:block}
+.hello-copy>p{margin:14px 0 24px;max-width:34ch;font-size:16.5px;line-height:1.5;color:#e2dfcd}
+.hello-copy .primary{width:100%;max-width:420px;min-height:58px;font-size:17px;border-radius:18px}
+.hello-copy .text-button{min-height:48px;margin-top:6px;color:#fff8e9;font-size:15.5px}
+.hello[data-held=true] .hello-copy{opacity:0}
+.hello[data-held=false] .hello-copy{animation:settle .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes settle{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hello :focus-visible{outline:3px solid #ffcf6b;outline-offset:3px}
+
+/* Log in: the scene makes room, the form comes to the thumb */
+.hello[data-login=true] .hello-scene{transform:translateY(-15%) scale(1.04)}
+.hello[data-login=true] .wordmark{opacity:0}
+.door{position:absolute;left:0;right:0;bottom:0;max-height:78%;overflow:auto;overscroll-behavior:contain;padding:20px 22px calc(env(safe-area-inset-bottom) + 20px);background:var(--surface);color:var(--text);border-radius:30px 30px 0 0;box-shadow:0 -22px 60px #0009;animation:sheet .55s cubic-bezier(.2,.85,.2,1) both}
+@keyframes sheet{from{transform:translateY(60%)}to{transform:none}}
+:root[data-theme=light] .door{--accent:#175f3c;--on-accent:#fff}
+.door .door-back{position:absolute;right:16px;top:16px;min-height:44px;padding:0 10px}
+.door-form{margin:0;padding:0;background:none;border:0;box-shadow:none;max-width:none;width:100%}
+.door fieldset{border:0;margin:0;padding:0;min-width:0}
+.door .auth-heading{margin:0;min-height:44px;display:flex;align-items:center}
+.door h2{margin:0;font:750 30px/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.03em;color:var(--text)}
+.door .field{margin:14px 0}
+.door .field>span{font-size:14px}
+.door .door-form .field input{min-height:56px;border:1.5px solid var(--line);border-radius:16px;background:var(--raised);color:var(--text);font-size:16.5px}
+.door .door-form .field input:focus{border-color:var(--accent)}
+.door .primary{min-height:58px;font-size:17px;border-radius:18px;margin-top:6px}
+.door .micro{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+
+/* Rendered plates inside the app */
+img.hl-photo.hl-plate{object-fit:contain;padding:6%}
+.nothing img.hl-photo.hl-plate{width:250px;height:210px;padding:0;filter:drop-shadow(0 16px 26px #0007)}
+.hl-hero.hl-empty{background:#0a2016;color:#fff8e9;--accent:#c5f46e;--on-accent:#142c1b}
+.hl-hero.hl-empty .hl-photo{object-fit:cover;object-position:50% 40%;filter:none}
+.hl-hero.hl-empty .hl-hero-body h1{font:750 clamp(30px,8.4vw,42px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.032em}
+
+/* Food has arrived */
+.arrived{background:radial-gradient(circle at 50% 32%,#1d5a3c,#0a2417 58%,#06140d)!important}
+.arrived>*:not(.petals):not(.hl-stage){position:relative;z-index:2;pointer-events:none}
+.arrived>.primary.primary{pointer-events:auto}
+.arrived>.hl-stage{position:absolute;inset:0;z-index:0;animation:arrive 1.4s cubic-bezier(.16,.8,.24,1) both}
+.arrived::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 46%,#06140dcc 66%,#06140d 88%)}
+.arrived[open]{justify-content:flex-end}
+@keyframes arrive{from{opacity:0;transform:scale(1.22)}}
+.arrived h1{font-family:Archivo,system-ui,sans-serif;font-weight:750;letter-spacing:-.032em}
+.arrived-count strong{font-family:Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+@keyframes plate{from{opacity:0;transform:scale(.82) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes serve{from{clip-path:circle(0)}to{clip-path:circle(75%)}}
+
+/* Wide: tablets and BlueStacks */
+@media (orientation:landscape) and (min-width:560px){
+  .wordmark{left:53%;right:4%;top:23%;text-align:left;font-size:clamp(50px,8.6vw,124px)}
+  .hello-shade{background:linear-gradient(90deg,transparent 40%,#06140db0 62%,#06140de6)}
+  .hello-copy{left:53%;right:5%;bottom:auto;top:calc(23% + clamp(50px,8.6vw,124px) + 3vh);padding:0;align-items:flex-start;text-align:left}
+  .hello-copy h1{font-size:clamp(25px,3.5vw,50px)}
+  .hello-copy>p{margin:10px 0 18px;font-size:clamp(15px,1.45vw,20px);max-width:38ch}
+  .hello-copy{flex-flow:row wrap;column-gap:18px}
+  .hello-copy h1,.hello-copy>p{flex:0 0 100%}
+  .hello-copy .primary{width:auto;min-width:150px;min-height:54px}
+  .hello-copy .text-button{margin:0}
+  .hello[data-login=true] .hello-scene{transform:none}
+  .door{left:auto;right:0;top:0;width:min(47%,480px);max-height:none;padding:calc(env(safe-area-inset-top) + 18px) 28px 18px;border-radius:30px 0 0 30px;display:flex;flex-direction:column;animation-name:panel}
+  .door-form{margin:auto 0}
+  @keyframes panel{from{transform:translateX(60%)}to{transform:none}}
+  .hl-hero.hl-empty .hl-photo{object-position:50% 62%}
+  .arrived[open]{align-items:flex-start;justify-content:center;text-align:left;padding-left:54vw}
+  .arrived::after{background:linear-gradient(90deg,transparent 34%,#06140dcc 56%,#06140d 80%)}
+}
+@media (orientation:landscape) and (min-width:560px) and (max-height:560px){
+  .door .field{margin:9px 0}.door .door-form .field input{min-height:48px}.door .field>span{margin-bottom:4px}
+  .door .login-roles{margin:8px 0}.door .login-roles button{min-height:42px}
+  .door .primary{min-height:50px}.door .micro{margin-top:9px;font-size:12px}.door h2{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .scene-breath,.lights,.opening .wordmark span,.hello-copy,.door,.arrived>.hl-stage{animation:none!important}
+  .hello-scene,.wordmark{transition:none}
+}
+
+/* One night, everywhere: the splash, the opening film and every screen share the same deep green. */
+:root[data-theme="dark"][data-theme]{--bg:#06140d;--surface:#0f2419;--line:#23412f;--muted:#a9bcb0;--text:#f3f7f1;--chrome:#06140d;--raised:#183626;--glass:rgba(15,36,25,.94)}
+
+/* Short landscape screens (tablets, emulators): keep the whole hero and its button above the menu. */
+@media (orientation:landscape) and (max-height:560px){
+  .app-header{padding-top:7px;padding-bottom:5px}
+  main>.admin-tabs{margin-top:0;margin-bottom:6px;padding-top:2px;padding-bottom:2px}
+  main{padding-top:2px}
+  .hl-hero.hl-empty .hl-hero-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:end}
+  .hl-hero.hl-empty .hl-hero-body h1,.hl-hero.hl-empty .hl-hero-body p{grid-column:1}
+  .hl-hero.hl-empty .hl-hero-body button.primary.full{grid-column:2;grid-row:1/3;width:auto;min-width:190px;margin:0}
+}
+
+/* Short wide screens: title left, clock right, journey and button above the menu */
+@media (orientation:landscape) and (max-height:560px){
+  .hl-hero:not(.hl-empty) .hl-hero-top{position:absolute;top:0;right:0;gap:12px;align-items:center;min-height:0;padding:12px 14px}
+  .hl-hero:not(.hl-empty) .hl-hero-body{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;margin-top:auto;padding:14px 20px}
+  .hl-hero:not(.hl-empty) h1{grid-column:1/-1;padding-right:120px;font-size:38px}
+  .hl-hero:not(.hl-empty) .hl-hero-body>p:not(.hl-line){grid-column:1/-1;margin-top:4px}
+  .hl-hero:not(.hl-empty) .hl-track{grid-column:1/-1;margin:12px 0 10px}
+  .hl-hero:not(.hl-empty) .hl-line{margin:0}
+  .hl-hero:not(.hl-empty) .primary.full{width:auto;min-width:190px;min-height:48px}
+}
+
+/* demo mode */
+.hello-go{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:420px}
+.hello-copy .hello-go .primary{min-width:0;max-width:none}
+.hello-copy .secondary{min-height:58px;font-size:17px;border-radius:18px;color:#fff8e9;background:rgba(6,20,13,.55);border:1.5px solid rgba(255,248,233,.6)}
+@media (orientation:landscape) and (min-width:560px){.hello-go{width:auto;grid-template-columns:minmax(150px,auto) minmax(150px,auto)}.hello-copy .secondary{min-height:54px}}
+.demo-bar{display:block;width:100%;min-height:44px;padding:calc(env(safe-area-inset-top) + 8px) 16px 8px;border:0;background:#f3efe2;color:#10261a;font:650 15px/1.3 Archivo,system-ui,sans-serif;text-align:center}
+/* Short landscape screens (BlueStacks): menu at the side, so it never covers a button */
+@media (orientation:landscape) and (max-height:560px) and (min-width:600px){
+html body .bottom-nav{position:fixed;top:0;bottom:0;left:0;right:auto;width:84px;min-width:0;max-width:none;height:auto;margin:0;padding:6px 0;transform:none;border:0;border-right:1px solid var(--line);border-radius:0;display:flex;flex-direction:column;align-items:stretch;justify-content:space-evenly;gap:0}
+html body .bottom-nav button{flex:0 0 auto;width:100%;min-height:60px}
+html body .bottom-nav button:nth-child(3) svg{flex:none;width:40px;height:40px;padding:9px;margin:0 0 4px;box-shadow:none;transform:translateY(-5px)}
+html body .app-header,html body .app-header~main{padding-left:104px}
+}
+
+/* Wide screens: thali on the left, the food's journey on the quiet right side */
+@media (orientation:landscape) and (min-width:560px){
+  .hl-stage img,.hl-stage video{inset:0;object-position:50% 74%}
+  .hl-hero.hl-hero::after{background:linear-gradient(90deg,#08161000 40%,#081610d9 58%,#081610e8)}
+  .hl-hero.hl-hero .hl-hero-body{display:block;margin:auto 0 auto 52%;padding:14px 22px 14px 0}
+  .hl-hero.hl-hero .hl-hero-body h1{padding-right:0;font-size:30px}
+  .hl-hero.hl-hero:not(.hl-empty) .hl-name{padding-right:86px;min-height:76px}
+  /* The veg mark sits on the photo, the time ring stays by the name. */
+  .hl-hero.hl-hero:not(.hl-empty) .hl-hero-top{left:0;justify-content:space-between}
+  .hl-hero.hl-hero .hl-hero-body .hl-line{margin:0 0 12px}
+  .hl-hero.hl-hero .hl-hero-body button.primary.full{width:100%;margin-top:0}
+  .hl-hero.hl-empty .hl-hero-body p{margin-bottom:16px}
+}

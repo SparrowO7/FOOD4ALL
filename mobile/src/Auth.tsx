@@ -40,39 +40,22 @@ export default function Auth({ onBack }: { onBack?: () => void }) {
   }
 
   return (
-    <div className="auth">
+    <div className="door">
       {onBack && (
-        <button type="button" className="text-button" onClick={onBack}>
-          ← Back to journey
+        <button type="button" className="text-button door-back" onClick={onBack}>
+          Back
         </button>
       )}
-      <div className="auth-art">
-        <span className="flower" aria-hidden="true">✳</span>
-        <p className="eyebrow">GOOD FOOD. SHARED WITH CARE.</p>
-        <h1>
-          Good food.
-          <br />
-          <em>Greater purpose.</em>
-        </h1>
-        <p>
-          A little extra can mean everything.
-          <br />
-          Connecting food with the people who need it.
-        </p>
-        <span className="veg">VEGETARIAN ONLY · INDIA</span>
-      </div>
-
-      <form onSubmit={submit} className="panel">
+      <form onSubmit={submit} className="door-form">
         <div className="auth-heading">
-          <h2>Welcome back</h2>
-          <span className="eyebrow">PRIVATE PILOT</span>
-        </div>
+          <h2>Log in</h2>
+                  </div>
 
         <fieldset disabled={busy}>
           <div className="login-roles" role="group" aria-label="Account type">
             {(
               [
-                ['donor', 'Lawn / donor'],
+                ['donor', 'Lawn'],
                 ['ngo', 'NGO'],
                 ['admin', 'Admin'],
               ] as const
@@ -137,8 +120,6 @@ export default function Auth({ onBack }: { onBack?: () => void }) {
           Contact the company for onboarding.
         </p>
       </form>
-
-      <p className="auth-footer">Made for sharing. Built on trust.</p>
     </div>
   );
 }

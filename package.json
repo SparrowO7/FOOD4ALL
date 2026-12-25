@@ -9,7 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:db": "node scripts/db-security-test.mjs",
-    "test": "node --test scripts/photo-field-test.cjs mobile/tools/qr.test.mjs && node scripts/db-security-test.mjs && node scripts/direct-ngo-test.mjs && node scripts/vegetarian-test.mjs"
+    "test": "node --test scripts/photo-field-test.cjs mobile/tools/qr.test.mjs && node scripts/db-security-test.mjs && node scripts/direct-ngo-test.mjs && node scripts/vegetarian-test.mjs && node scripts/carried-delivery-test.mjs"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",

@@ -42,7 +42,8 @@ export default function TraceTimeline({ events, status }: { events: TraceEvent[]
       {events.map((e, i) => {
         const base = STEP_META[e.to_status] ?? { label: e.to_status, desc: '', icon: '•' };
         const direct = e.actor_role === 'ngo';
-        const meta = direct && e.to_status === 'picked_up' ? {...base,label:'Collected by NGO',desc:'NGO collected directly from the lawn / donor'} : direct && e.to_status === 'delivered' ? {...base,label:'Distribution recorded',desc:'NGO recorded actual servings and people reached'} : base;
+        const carried = events.slice(0, i + 1).filter((x) => x.to_status === 'picked_up').at(-1)?.actor_role === 'admin';
+        const meta = carried && e.to_status === 'picked_up' ? {...base,label:'Picked up from the lawn',desc:'Food4All team collected the food and is taking it to the NGO'} : carried && direct && e.to_status === 'delivered' ? {...base,label:'Received by NGO',desc:'NGO confirmed the food arrived'} : carried && direct && e.to_status === 'completed' ? {...base,label:'Distributed by NGO',desc:'NGO recorded actual servings and people reached'} : direct && e.to_status === 'picked_up' ? {...base,label:'Collected by NGO',desc:'NGO collected directly from the lawn / donor'} : direct && e.to_status === 'delivered' ? {...base,label:'Distribution recorded',desc:'NGO recorded actual servings and people reached'} : base;
         const done = i < events.length - 1 || status === 'completed' || status === 'delivered';
         return (
           <li key={i} className="relative pb-6 last:pb-0">

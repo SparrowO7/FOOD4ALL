@@ -415,6 +415,14 @@ export async function updateNgoProfile(form: FormData) {
   if(error||!data)return {error:error?.message??'Organisation profile not found.'};revalidatePath('/profile');revalidatePath('/dashboard');return {ok:true};
 }
 
+export async function adminCollect(id:string) {
+ const db=await createClient();const {error}=await db.rpc('admin_collect',{p_id:id});
+ if(error)return {error:error.message};revalidatePath(`/donations/${id}`);revalidatePath(`/trace/${id}`);revalidatePath('/dashboard');return {ok:true};
+}
+export async function ngoConfirmReceived(id:string) {
+ const db=await createClient();const {error}=await db.rpc('ngo_confirm_received',{p_id:id});
+ if(error)return {error:error.message};revalidatePath(`/donations/${id}`);revalidatePath(`/trace/${id}`);revalidatePath('/dashboard');return {ok:true};
+}
 export async function ngoCollect(id:string) {
  const db=await createClient();const {error}=await db.rpc('ngo_collect',{p_id:id});
  if(error)return {error:error.message};revalidatePath(`/donations/${id}`);revalidatePath(`/trace/${id}`);revalidatePath('/dashboard');return {ok:true};

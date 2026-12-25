@@ -1,0 +1,22 @@
+/* One 3D loop per screen, melted into the page. */
+.sv{position:relative;aspect-ratio:3/2;margin:-6px calc(var(--pad)*-1) 0;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 9%,#000 70%,transparent)}
+.sv>video,.sv>img{width:100%;height:100%;object-fit:cover;display:block}
+.sv+.intro,.sv+.page-head{position:relative;margin-top:-34px}
+:root[data-theme=light] .sv{margin:0 0 4px;border-radius:28px;-webkit-mask-image:none;mask-image:none}
+:root[data-theme=light] .sv+.intro,:root[data-theme=light] .sv+.page-head{margin-top:0}
+.batch-hero>.sv,:root[data-theme=light] .batch-hero>.sv{margin:0;border-radius:0;height:270px;width:100%;aspect-ratio:auto;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+.batch-thumb{position:absolute;right:14px;top:168px;width:66px;height:66px;border-radius:18px;overflow:hidden;border:2px solid #f3f7f1;box-shadow:0 8px 20px #0008}
+.batch-thumb>*{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover}
+.batch-hero:has(.batch-thumb) h1{padding-right:84px}
+.rec-total{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px;margin:4px 0 16px}
+.rec-total>div{border-top:2px solid var(--line);padding-top:10px}
+.rec-total b{display:block;font-size:30px;line-height:1.05;font-weight:760;font-variant-numeric:tabular-nums}
+.rec-total>div:first-child b{font-size:42px;margin-top:-10px;color:var(--live)}
+:root[data-theme=light] .rec-total>div:first-child b{color:inherit}
+.rec-total span{color:var(--muted);font-size:15px}
+.chips::after{content:"";flex:none;width:8px}
+@media (orientation:landscape) and (max-height:560px){
+  .sv,:root[data-theme=light] .sv{width:345px;height:230px;margin:0 0 0 auto}
+  .sv{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent)}
+  .sv+.intro,.sv+.page-head,:root[data-theme=light] .sv+.intro,:root[data-theme=light] .sv+.page-head{margin-top:-230px;min-height:230px;max-width:calc(100% - 365px);display:grid;align-content:center}
+}

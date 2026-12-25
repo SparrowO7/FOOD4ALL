@@ -83,7 +83,6 @@ export default function PhotoField({
           type="file"
           name={name}
           accept="image/jpeg,image/png,image/webp"
-          capture="environment"
           disabled={disabled}
           aria-busy={processing}
           onChange={onChange}

@@ -26,7 +26,7 @@ export default async function ImpactPage() {
   let err: string | null = null;
   try {
     const supabase = await createClient();
-    // Aggregates only, via SECURITY DEFINER â€” real numbers for signed-out
+    // Aggregates only, via SECURITY DEFINER — real numbers for signed-out
     // visitors too. (impact_summary stays available for RLS-scoped, per-role slices.)
     const res = await supabase.rpc('public_impact').single();
     if (res.error) err = res.error.message;
